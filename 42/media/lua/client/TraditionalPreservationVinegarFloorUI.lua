@@ -4,6 +4,7 @@
 -- A floor holding anything stays where it is.
 require "TimedActions/TPVinegarFloor"
 local InfoWindow = require "TraditionalPreservationCore/InfoWindow"
+local StationReport = require "TraditionalPreservationCore/StationReport"
 local PiecesUI = require "TraditionalPreservationCore/PiecesUI"
 local UI = require "TraditionalPreservationCore/UI"
 local Weather = require "TraditionalPreservationCore/Weather"
@@ -232,6 +233,7 @@ end
 function FloorUI.open(playerObj, station)
     InfoWindow.open(FloorWindow, playerObj, station)
 end
+StationReport.add(FloorWindow, function(isoObject) return V.isFloor(isoObject) and isoObject or nil end)
 
 -- The menu
 

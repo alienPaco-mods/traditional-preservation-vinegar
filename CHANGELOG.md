@@ -1,5 +1,9 @@
 # Changelog: Traditional Preservation (Vinegar)
 
+## 0.2.52
+- **In TP Core's station report** (written on each save, for the long-save log): the Fermentation Vessel, Orléans Cask and Malting Floor windows take part
+  (`StationReport.add`). Needs TP Core 0.1.56.
+
 ## 0.2.51
 - **A top-up after foaming lags as it should**: when the day's pours outweigh what is in the vessel now (a tiny batch
   topped up near the brim, then foamed down below the pours), the lag had come out negative, so none. It takes the

@@ -9,6 +9,7 @@ require "TimedActions/TPPumpVinegarWort"
 require "TimedActions/TPPitchVinegarYeast"
 local UI = require "TraditionalPreservationCore/UI"
 local InfoWindow = require "TraditionalPreservationCore/InfoWindow"
+local StationReport = require "TraditionalPreservationCore/StationReport"
 local Weather = require "TraditionalPreservationCore/Weather"
 local Container = require "TraditionalPreservationCore/Container"
 local PlaceKeepingUI = require "TraditionalPreservationCore/PlaceKeepingUI"
@@ -449,6 +450,7 @@ end
 function VesselWindow.open(playerObj, vessel)
     InfoWindow.open(VesselWindow, playerObj, vessel)
 end
+StationReport.add(VesselWindow, function(isoObject) return V.isVessel(isoObject) and isoObject or nil end)
 
 function VesselWindow:refresh()
     local view = vesselView(self.station)
@@ -834,6 +836,7 @@ end
 function CaskWindow.open(playerObj, cask)
     InfoWindow.open(CaskWindow, playerObj, cask)
 end
+StationReport.add(CaskWindow, function(isoObject) return V.isCask(isoObject) and isoObject or nil end)
 
 function CaskWindow:refresh()
     local cask = self.station
