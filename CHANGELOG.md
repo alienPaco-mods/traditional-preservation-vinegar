@@ -1,5 +1,10 @@
 # Changelog: Traditional Preservation (Vinegar)
 
+## 0.2.53
+- **Right-click the tanks in the Info windows to choose the container** (user, 2026-11-22): Vessel Info's tank offers
+  Draw Off Wort and Draw Off (fermented wort), and Cask Info's tank Bottle Vinegar by kind of bottle, the same rows as
+  the right-click menus (`addDrawOffWort`, `addDrawOffFermented`, shared by both). The buttons are as before.
+
 ## 0.2.52
 - **In TP Core's station report** (written on each save, for the long-save log): the Fermentation Vessel, Orléans Cask and Malting Floor windows take part
   (`StationReport.add`). Needs TP Core 0.1.56.

@@ -92,6 +92,17 @@ local function addPourMenu(context, label, playerObj, station, items, mode, empt
     return option
 end
 
+-- Draw Off Wort and Draw Off (fermented wort): the vessel's menu and a right click on Vessel Info's tank. Only empty
+-- containers: the wort keeps its age in them, and nothing is ever topped up into a mixture.
+local function addDrawOffWort(menu, playerObj, vessel)
+    addPourMenu(menu, getText("ContextMenu_TraditionalPreservationVinegar_DrawOffWort"), playerObj, vessel,
+        findItems(playerObj, Container.isEmptyVessel), "wortOut", getText("IGUI_TraditionalPreservationVinegar_NoContainer"), WORT_ICON)
+end
+local function addDrawOffFermented(menu, playerObj, vessel)
+    addPourMenu(menu, getText("ContextMenu_TraditionalPreservationVinegar_DrawOff"), playerObj, vessel,
+        findItems(playerObj, Container.isEmptyVessel), "vesselOut", getText("IGUI_TraditionalPreservationVinegar_NoContainer"), FERMENTED_ICON)
+end
+
 local function onHose(playerObj, station, pliers, cask, hose)
     if not ISEntityUI.WalkToEntity(playerObj, station) then return end
     ISInventoryPaneContextMenu.transferIfNeeded(playerObj, pliers)
@@ -487,7 +498,15 @@ function VesselWindow:render()
     local y = self:band(getText(word), text, look[1], look[2])
     y = self:stationBlock(y, STATION_ICON, view.place, view.placeC, VinegarUI.vesselRows(view, V.hoseLink(self.station)))
     y = self:section(y, "IGUI_TraditionalPreservationCore_SectionHolds")
-    y = self:holds(y, VinegarUI.vesselHoldings(view, self.drop, self.yeastActions), getText(KEY .. "VesselLore"))
+    local holdings = VinegarUI.vesselHoldings(view, self.drop, self.yeastActions)
+    -- A right click on the tank: what can be drawn off it, into the container you choose (user, 2026-11-22).
+    local playerObj, vessel = self.playerObj, self.station
+    holdings[#holdings].menu = function(context)
+        local record = V.vesselOf(vessel)
+        if record.wortMl > 0 then addDrawOffWort(context, playerObj, vessel) end
+        if record.fermentedMl > 0 then addDrawOffFermented(context, playerObj, vessel) end
+    end
+    y = self:holds(y, holdings, getText(KEY .. "VesselLore"))
     y = self:vesselButtons(y)
     self:drawNotes(y, VinegarUI.vesselNotes(word, view.status))
 end
@@ -533,16 +552,12 @@ local function addVesselMenu(context, playerObj, vessel)
 
     if not record.run or V.needsRepitch(record.run, view.now) then addPitchOption(menu, playerObj, vessel, view) end
     if record.wortMl > 0 then
-        -- Only empty containers; the wort keeps its age in them.
-        local empties = findItems(playerObj, Container.isEmptyVessel)
-        addPourMenu(menu, getText("ContextMenu_TraditionalPreservationVinegar_DrawOffWort"), playerObj, vessel, empties, "wortOut", getText("IGUI_TraditionalPreservationVinegar_NoContainer"), WORT_ICON)
+        addDrawOffWort(menu, playerObj, vessel)
         local dump = menu:addOption(getText("ContextMenu_TraditionalPreservationVinegar_PourAwayWort"), playerObj, onPourAway, vessel, "vesselDump")
         dump.iconTexture = getTexture(WORT_ICON)
     end
     if record.fermentedMl > 0 then
-        -- Only empty containers, so nothing is ever topped up into a mixture.
-        local empties = findItems(playerObj, Container.isEmptyVessel)
-        addPourMenu(menu, getText("ContextMenu_TraditionalPreservationVinegar_DrawOff"), playerObj, vessel, empties, "vesselOut", getText("IGUI_TraditionalPreservationVinegar_NoContainer"), FERMENTED_ICON)
+        addDrawOffFermented(menu, playerObj, vessel)
     end
     addHoseMenu(menu, playerObj, vessel)
     -- Last, apart from the rest: the yeast went in with the wort, so nothing comes back.
@@ -867,7 +882,14 @@ function CaskWindow:render()
     local y = self:band(getText(word), text, look[1], look[2])
     y = self:stationBlock(y, CASK_STATION_ICON, status.place, status.temperature, VinegarUI.caskRows(caskModData, status, self.caskView.hosed))
     y = self:section(y, "IGUI_TraditionalPreservationCore_SectionHolds")
-    y = self:holds(y, VinegarUI.caskHoldings(caskModData, status, self.drop, self.motherActions), getText(KEY .. "CaskLore"))
+    local holdings = VinegarUI.caskHoldings(caskModData, status, self.drop, self.motherActions)
+    -- A right click on the tank: Bottle Vinegar, by kind of bottle, once there is vinegar to bottle (user, 2026-11-22).
+    local playerObj, cask = self.playerObj, self.station
+    holdings[2].menu = function(context)
+        local current = V.caskModData(cask)
+        if V.bottlesLeft(current) > 0 then addBottleMenu(context, playerObj, cask, current) end
+    end
+    y = self:holds(y, holdings, getText(KEY .. "CaskLore"))
     local buttons, window = {}, self
     local ready = V.bottlesLeft(caskModData)
     if ready > 0 then
