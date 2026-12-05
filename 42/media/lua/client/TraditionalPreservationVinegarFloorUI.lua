@@ -217,6 +217,23 @@ function FloorWindow:render()
     local holding = FloorUI.holding(view)
     holding.drop = self.drop
     y = self:holds(y, { holding }, say("FloorLore"))
+    for index, row in ipairs(view.rows) do
+        local id = view.allIds[index]
+        if id and not row.item then
+            -- Its hover: what the heap comes off as (Green Malt, the grain as it was, or spent), the loot window's
+            -- tooltip (TP Core's PieceList); its right click: this heap only.
+            row.itemKey, row.popup = id, nil
+            row.item = function()
+                local heap = V.heapById(V.floorOf(station), id)
+                return heap and V.heapOutput(heap, getGameTime():getWorldAgeHours())
+            end
+            row.menu = function(context)
+                local option = context:addOption(getText("ContextMenu_TraditionalPreservationCore_ListTakeOff"), playerObj,
+                    FloorUI.take, station, { id })
+                option.iconTexture = row.icon
+            end
+        end
+    end
     if view.count > 0 then
         y = self:pieceListBlock(y, KEY .. "InfoHeaps", say("InfoHeapsCount", tostring(view.count)), view.rows)
     end

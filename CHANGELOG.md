@@ -1,5 +1,10 @@
 # Changelog: Traditional Preservation (Vinegar)
 
+## 0.2.54
+- Malting Floor Info's list (TP Core's piece list, Core 0.1.94): hovering a heap shows the inventory's own tooltip of
+  what it would come off as (Green Malt, the grain as it was, or spent), as in the loot window (user, session 89); a
+  right click on a heap gives **Take Off** for that heap only. Needs Core 0.1.94.
+
 ## 0.2.53
 - **Right-click the tanks in the Info windows to choose the container** (user, 2026-11-22): Vessel Info's tank offers
   Draw Off Wort and Draw Off (fermented wort), and Cask Info's tank Bottle Vinegar by kind of bottle, the same rows as
