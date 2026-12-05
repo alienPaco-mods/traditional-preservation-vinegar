@@ -21,7 +21,7 @@ Copy this folder to `~/Zomboid/mods/TraditionalPreservationVinegar`, as a real c
 3. **Keep yeast to hand.** Each vessel run takes one full packet of vanilla Yeast. Traditional Preservation (Yeast) can make more.
 4. **Brew and sour indoors from May to August.** In winter only a fire keeps it going: set the vessel and cask within 2 tiles of one.
 5. **Save your empty bottles and jars.** Each Vinegar uses up one bottle, and a Mother of Vinegar lives in a jar.
-6. **Never empty the cask.** Before topping up, keep at least a third as much vinegar in the cask as the fermented wort you're about to add: about 6–7 L before a full batch, 3–4 L before a half batch. Then the mother's speed bonus works from the start.
+6. **Never empty the cask.** Before topping up, keep at least a third as much vinegar in the cask as the fermented wort you're about to add: about 5–6 L before a full batch, 3–4 L before a single bucket. Then the mother's speed bonus works from the start.
 
 From threshed grain, the first vinegar takes about 55 to 60 days in good weather. After that, a cask that is kept topped up gives more every week or so.
 
@@ -35,7 +35,7 @@ From threshed grain, the first vinegar takes about 55 to 60 days in good weather
 | 4 | Mash Malt | Crafting menu | 1 Malt, a metal bucket with 10 L water | Bucket of Mash | a craft |
 | 5 | Heat the mash | Fire or oven | Bucket of Mash | Bucket of Prepared Mash | 1.5 hours* |
 | 6 | Strain Mash | Crafting menu | Prepared Mash, a cloth (kept) | 10 L Wort in the bucket, Spent Grain | a craft |
-| 7 | Pitch Yeast | Fermentation Vessel | 10 or 20 L Wort, 1 packet of Yeast | 95% as Fermented Wort | 10 days |
+| 7 | Pitch Yeast | Fermentation Vessel | Up to 20 L Wort (16 L is ideal: above it a lively batch foams over), 1 packet of Yeast | 95% as Fermented Wort | 10 days |
 | 8 | Pour into the cask | By hand | Fermented Wort | joins the cask's pool | |
 | 9 | Sour | Orléans Vinegar Cask | | the pool sours to 100% | 35 days, 26 with a mother |
 | 10 | Bottle Vinegar | Cask's right-click menu | 1 L and an empty bottle | 1 vanilla Vinegar | a moment |
@@ -51,8 +51,8 @@ From threshed grain, the first vinegar takes about 55 to 60 days in good weather
 | Cloth | 1 Ripped Sheet or Cheesecloth, kept |
 | Metal buckets | 2, all returned |
 | Byproducts | 2 Spent Grain |
-| Vinegar | about 17.2 L, which is 17 bottles |
-| Pickling | about 85 jars |
+| Vinegar | about 15.4 L, which is 15 bottles, with all 20 L in the vessel at 20 C (some foams over); about 13.7 L, 13 bottles, from the ideal 16 L, with nothing lost |
+| Pickling | about 75 jars (65 from 16 L) |
 
 ## Stations
 
@@ -151,11 +151,11 @@ The cask is one continuous pool of up to **30 L**, not a batch station, so it ha
 - **Pour Fermented Wort**: pick a container holding nothing but fermented wort. It goes in up to the cask's room, and anything over stays in the container.
 - The pool has a **souring** value from 0 to 100%. New fermented wort thins it by its share: 15 L at 100% topped up with 5 L becomes 20 L at 75%.
 - Souring takes **35 days** from nothing to 100% at the best temperature (20 to 30 C). A well-kept cask with a mother gives about 21 bottles a month in summer.
-- Souring loses about **a tenth of the liquid to the air** (`V.ACETIC_LOSS`, 0.1), so 19 L of fermented wort becomes about 17.2 L of vinegar.
+- Souring loses about **a tenth of the liquid to the air** (`V.ACETIC_LOSS`, 0.1), so 17.1 L of fermented wort (a brimming vessel's) becomes about 15.4 L of vinegar, and 15.2 L (a 16 L batch's) about 13.7 L.
 - The culture works on the surface and needs air. Above **22.5 L** it slows, down to half speed when brimming at 30 L.
 - **Bottle Vinegar** appears once the pool is 100% soured.
 
-The grey status line reads like `Orléans Vinegar Cask: 9.5 L, 40% soured, about 3 days left, mother established`, or `Orléans Vinegar Cask: 17.2 L, ready to bottle, mother established`. Hover it for the temperature, how fast it's souring, and notes about air and the mother. The time left assumes today's temperature holds.
+The grey status line reads like `Orléans Vinegar Cask: 9.5 L, 40% soured, about 3 days left, mother established`, or `Orléans Vinegar Cask: 15.4 L, ready to bottle, mother established`. Hover it for the temperature, how fast it's souring, and notes about air and the mother. The time left assumes today's temperature holds.
 
 **Orléans Vinegar Cask Info** (in the submenu) opens on a band with the pool's state, the worst first: *Empty*, *Paused* below freezing, *Ready* (litres and bottles), *Crowded* (amber, above the air line, with its speed), *Souring* (with the mother at work, or the litres, and its speed). Then TP Core's Station block (the cask's outline icon, Place, Season, Working Rate: temperature, mother and air together, Mother: *3 layers, next in 4 L*, Hose: *Vessel Connected*), and the pool as one 30 L tank with the guild's lore beside it: **Souring** while it works (the fermented wort turning to vinegar's brown from the foot by its strength, *62%, 9d* under it, amber while crowded or paused) or **Vinegar** at full strength, the mother's layers floating on top as pale bands, a dashed line at **22.5 L** (the air line). No bubbles: acetic bacteria make no gas. **Bottle Vinegar (n)** sits under the tank once it is ready, the bottle menu under it, The mother has a **slot** each side of the tank (`motherSlots`): left, *Add Mother* greyed until one goes in (a Mother of Vinegar dragged onto it, `motherJudge`: the first living one), then the mother bright with its layer count (*Mother, 3 layers*); right, while there is a mother, the layer it grows next greyed (*+1, next in 4 L*), then from two layers a green **Split** with a green arrow out to it: a click splits a layer into an empty jar carried (without one, its menu says why). A click or right-click on either slot opens the mother's menu (Add Mother, or Take Mother at any size and Split Mother). A right-click on the tank opens Bottle Vinegar, by kind of bottle. Fermented wort dragged onto the tank pours in, as Pour Fermented Wort takes it; the hint warns in amber when the pour would thin a working starter below 25% (`TraditionalPreservationVinegarUI.caskJudge`). Its band, tank and rows are `caskBand`, `caskHoldings`, `caskRows`. It updates while open and closes when you walk more than 6 squares away.
 
@@ -174,7 +174,7 @@ Vanilla Vinegar (`Base.Vinegar2`) holds no liquid, just 10 uses. The vanilla jar
 
 What's left after the last whole bottle stays in the cask as starter for the next top-up.
 
-**A gameplay convention, not physics.** Vanilla's Vinegar weighs 0.2, far less than a real litre of liquid (about 1.0 in inventory terms), so 17 bottles carry 17 L for about 3 weight. The mod keeps the output identical to vanilla Vinegar rather than inventing heavier filled bottles, as working with vanilla recipes and other mods comes first. The litre per bottle only sets how much the cask yields; it isn't a claim about what the bottle weighs.
+**A gameplay convention, not physics.** Vanilla's Vinegar weighs 0.2, far less than a real litre of liquid (about 1.0 in inventory terms), so 15 bottles carry 15 L for about 3 weight. The mod keeps the output identical to vanilla Vinegar rather than inventing heavier filled bottles, as working with vanilla recipes and other mods comes first. The litre per bottle only sets how much the cask yields; it isn't a claim about what the bottle weighs.
 
 **Bottles come back.** A used-up Vinegar gives its bottle back, as the Salt mod does with shakers. In a hand craft such as pickling, it's the same kind of bottle it was filled into (a Water Bottle comes back as an empty Water Bottle). Used up any other way, for example as a dressing, or for looted vinegar, it leaves an empty Crafted Bottle: vanilla's own replacement can name only one item, and the other bottles spawn full of their drink.
 

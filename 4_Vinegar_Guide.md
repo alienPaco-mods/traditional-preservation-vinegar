@@ -24,7 +24,7 @@
 
 ## 1. What This Mod Does
 
-Vanilla vinegar is loot only, and without it there is no pickling. This mod brews **malt vinegar** from barley, wheat or rye, the old English way: malt the grain, mash it, ferment it into a weak ale, and sour that ale in a cask under a living **Mother of Vinegar**. It ends as ordinary vanilla **Vinegar**, so it works in every recipe that takes vinegar. One full batch is about 17 bottles, roughly 85 jars of pickles.
+Vanilla vinegar is loot only, and without it there is no pickling. This mod brews **malt vinegar** from barley, wheat or rye, the old English way: malt the grain, mash it, ferment it into a weak ale, and sour that ale in a cask under a living **Mother of Vinegar**. It ends as ordinary vanilla **Vinegar**, so it works in every recipe that takes vinegar. One full batch is about 15 bottles, roughly 75 jars of pickles.
 
 > **Requires Traditional Preservation (Core)**, the series' shared mod. Enable it alongside this one; it loads first.
 
@@ -44,7 +44,7 @@ Vanilla vinegar is loot only, and without it there is no pickling. This mod brew
 | **Pour Fermented Wort** | An **Orléans Vinegar Cask**; 35 days | The pool sours to 100% |
 | **Bottle Vinegar** | Empty bottles of 1 L or more | 1 Vinegar a litre |
 
-Days are at the best temperature; hours are at Normal Brewing effort. A full batch is two buckets: 48 grain (about 16 plants, sown from August to October), 28 L of water and one packet of Yeast. From threshed grain the first vinegar takes about 55 to 60 days in good weather.
+Days are at the best temperature; hours are at Normal Brewing effort. A full batch is two buckets: 48 grain (about 16 plants, sown from August to October), 28 L of water and one packet of Yeast. The vessel takes all 20 L, but 16 L is the ideal fill: above that line some foams over (chapter 6). From threshed grain the first vinegar takes about 55 to 60 days in good weather.
 
 ---
 
@@ -139,7 +139,7 @@ The cask is one pool, topped up and drawn from, and never emptied.
 | Sours | 35 days from fresh at 20 to 30 C; 26 with a mother at work |
 | Air line | **22.5 L**. Above it the pool slows, down to half speed brimming |
 | A top-up thins it | 15 L at 100% and 5 L of Fermented Wort make 20 L at 75% |
-| Lost to the air | About a tenth: 19 L of Fermented Wort is about 17.2 L of vinegar |
+| Lost to the air | About a tenth: 17.1 L of Fermented Wort is about 15.4 L of vinegar |
 | Looks ready | Three bottles at the foot of the cask |
 | **Empty Cask** | Pours everything away. The mother stays |
 | Pick up | Only with no liquid in it. The mother goes with it |
@@ -244,9 +244,9 @@ Frozen work only waits: the station reads *Paused here (frozen)*. A basement nev
 
 ## 12. Tips and Troubleshooting
 
-- **Never empty the cask.** Keep 6.5 L before a full batch, 3.5 L before a half batch. More only crowds it past the air line.
+- **Never empty the cask.** Keep 5 to 6 L before a full batch, 3.5 L before a single bucket. More only crowds it past the air line.
 - **Malt the whole harvest while malting is in season.** Malt keeps for good.
-- **Fill the vessel to 16 L.** What foams over is lost.
+- **16 L is the ideal fill.** The vessel takes 20 L, but what foams over is lost: about 2 L of a brimming batch at 20 C.
 - **Keep a jarred mother in a fridge over the winter**, away from the frost.
 - **In winter, set the vessel and the cask within 2 tiles of an indoor fire.** Don't malt there.
 
