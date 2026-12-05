@@ -287,7 +287,7 @@ The places are TP Core's, from the game's own flags:
 
 That gives the year a shape: malt in spring or autumn, brew and sour indoors from May to August, and keep a cask going through winter by an indoor fire. A batch that runs into the cold waits under 10 C until it warms again, and stops altogether once it freezes.
 
-Hover a running batch in the floor's window for its progress, time left at today's temperature, the temperature and place, and its working rate.
+Hover a heap's row in the floor's window for the tooltip of what it would come off as (Green Malt, Steeped Grain, or spent grain), the same as in the loot window; its bar gives the progress and time left at today's temperature, and a right click on it gives **Take Off** for that heap alone.
 
 These are the days a run takes by the month it starts, on the game's sampled weather for default settings, the grid off (`tools/season_report.lua`).
 
